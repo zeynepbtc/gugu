@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cep Hilesi — Kesir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#efe9dc;--paper-edge:#e3dccb;--graphite:#3b3a37;--graphite-soft:#6f6c66;
+    --pencil-blue:#4e6b82;--green:#5f8a6a;--lamp:#edb961;--stamp:#9a4f43;--cream:#ece5d8;--cream-soft:#a89f8f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--graphite);
+    background:radial-gradient(75% 60% at 50% 14%,#322a22,#241d15 54%,#15110c 92%),#15110c;min-height:100vh;
+    display:flex;justify-content:center;padding:28px 16px 54px}
+  .noise{position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:9;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .card{position:relative;z-index:2;width:100%;max-width:560px;background:linear-gradient(160deg,var(--paper),var(--paper-edge));
+    border-radius:7px;box-shadow:0 30px 74px rgba(0,0,0,.55);padding:26px 24px 30px}
+  .brand{font-size:11px;letter-spacing:.2em;color:var(--stamp);font-weight:800;text-transform:uppercase}
+  h1{font-size:30px;margin:5px 0 2px;color:#2c2a26}
+  .hook{font-size:15px;color:var(--graphite-soft);font-style:italic}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,rgba(60,55,45,.35),transparent);margin:16px 0}
+
+  .key{background:#fff6e4;border:1px solid #e7d4a6;border-radius:10px;padding:13px 15px;font-size:15.5px;line-height:1.5}
+  .key b{color:#8a5a14}
+  .key .big{font-family:"Caveat",cursive;font-size:20px;color:var(--stamp);display:block;margin-top:4px}
+
+  .tool{margin-top:16px;background:#fffdf6;border-radius:12px;padding:15px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+  .lbl{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--graphite-soft);text-transform:uppercase;margin:2px 0 7px}
+  .row{margin-bottom:13px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-family:inherit;font-size:15px;font-weight:700;padding:8px 14px;border-radius:9px;border:1px solid rgba(60,55,45,.25);background:#fff;color:var(--graphite);cursor:pointer;transition:.12s}
+  .chip:hover{transform:translateY(-1px)}
+  .chip.on{background:var(--pencil-blue);color:#fff;border-color:var(--pencil-blue)}
+  .toggle{display:flex;gap:0;border:1px solid rgba(60,55,45,.25);border-radius:9px;overflow:hidden}
+  .toggle button{flex:1;font-family:inherit;font-size:13.5px;font-weight:700;padding:10px 8px;border:0;background:#fff;color:var(--graphite-soft);cursor:pointer}
+  .toggle button.on{background:var(--green);color:#fff}
+  .result{margin-top:4px;background:#f3f7f3;border-radius:10px;padding:14px;text-align:center}
+  .result .calc{font-size:24px;font-weight:800;color:var(--graphite)}
+  .result .calc .res{color:var(--green)}
+  .result .why{font-size:13.5px;color:#5a6a5e;margin-top:5px}
+  .result .eye{font-size:12.5px;color:var(--graphite-soft);margin-top:7px;font-style:italic}
+
+  h3{font-size:13px;letter-spacing:.06em;color:var(--graphite-soft);text-transform:uppercase;margin:22px 0 9px}
+  .q{background:#fffdf6;border-radius:10px;padding:13px 15px;margin-bottom:11px;box-shadow:0 5px 14px rgba(0,0,0,.1)}
+  .q .ask{font-size:15.5px;line-height:1.45;margin-bottom:10px}
+  .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .opt{font-family:inherit;font-size:15px;font-weight:700;padding:8px 14px;border-radius:8px;border:1px solid rgba(60,55,45,.25);background:#fff;color:var(--graphite);cursor:pointer;transition:.12s}
+  .opt:hover{transform:translateY(-1px)}
+  .opt.right{background:var(--green);color:#fff;border-color:var(--green)}
+  .opt.wrong{background:#f0ddd9;border-color:#d6a99f;color:#7a3a2e}
+  .fb{font-size:13.5px;line-height:1.45;margin-top:9px;min-height:1px}
+  .fb.ok{color:var(--green)} .fb.no{color:var(--stamp)}
+
+  .kapanis{margin-top:20px;font-size:15px;line-height:1.55;border-left:3px solid var(--lamp);padding-left:14px;color:#2c2a26}
+  .foot{margin-top:20px;border-top:1px solid rgba(60,55,45,.2);padding-top:13px;text-align:right}
+  .back{font-size:14px;font-weight:700;color:var(--pencil-blue);text-decoration:none;border-bottom:1px dashed rgba(78,107,130,.5)}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="card">
+  <div class="brand">Cep Hilesi · pekiştirme</div>
+  <h1>Kesir</h1>
+  <div class="hook">“Bir şeyin 3/4’ü ne kadar?”</div>
+  <div class="rule"></div>
+
+  <div class="key">
+    Bir miktarın kesrini bulmak tek bir harekettir: <b>önce paydaya böl</b> (bir parçayı bul), <b>sonra payla çarp</b> (kaç parça istiyorsan).
+    <span class="big">÷ payda, sonra × pay</span>
+  </div>
+
+  <div class="tool">
+    <div class="lbl">Kesir Makinesi</div>
+    <div class="row">
+      <div style="font-size:13px;color:var(--graphite-soft);margin-bottom:6px">Kesir:</div>
+      <div class="chips" id="fracChips"></div>
+    </div>
+    <div class="row">
+      <div style="font-size:13px;color:var(--graphite-soft);margin-bottom:6px">Bütün miktar:</div>
+      <div class="chips" id="wholeChips"></div>
+    </div>
+    <div class="result" id="result"></div>
+  </div>
+
+  <h3>Şimdi sen dene</h3>
+  <div class="q" id="q1">
+    <div class="ask">Bir sınıfın <b>3/5</b>’i kız. Sınıf <b>30</b> kişi. Kaç kız var?</div>
+    <div class="opts">
+      <button class="opt" data-ok="0">6</button>
+      <button class="opt" data-ok="1">18</button>
+      <button class="opt" data-ok="0">50</button>
+    </div>
+    <div class="fb"></div>
+  </div>
+  <div class="q" id="q2">
+    <div class="ask">Bir telefonun fiyatının <b>2/3</b>’ünü ödedin: <b>4.000 TL</b>. Telefonun tamamı kaç TL?</div>
+    <div class="opts">
+      <button class="opt" data-ok="0">2.667 TL</button>
+      <button class="opt" data-ok="1">6.000 TL</button>
+      <button class="opt" data-ok="0">8.000 TL</button>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="kapanis">Kesir korkutucu değil; “kaça böleyim, kaç tane alayım” sorusudur. Paydan korkma — o sadece <b>kaç eşit parçaya</b> böldüğün.</div>
+
+  <div class="foot"><a class="back" href="gunes-bakanlik-masa.html">← Masaya dön</a></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var FRACS=[[1,2],[1,3],[2,3],[3,4],[5,6]];
+  var WHOLES=[12,24,36,60];
+  var fi=3, whole=36;
+  var fracWrap=document.getElementById('fracChips');
+  var wholeWrap=document.getElementById('wholeChips');
+  var resultEl=document.getElementById('result');
+
+  function renderFracs(){
+    fracWrap.innerHTML='';
+    FRACS.forEach(function(fr,i){
+      var b=document.createElement('button'); b.className='chip'+(i===fi?' on':''); b.type='button';
+      b.textContent=fr[0]+'/'+fr[1];
+      b.addEventListener('click',function(){ fi=i; renderAll(); });
+      fracWrap.appendChild(b);
+    });
+  }
+  function renderWholes(){
+    wholeWrap.innerHTML='';
+    WHOLES.forEach(function(w){
+      var b=document.createElement('button'); b.className='chip'+(w===whole?' on':''); b.type='button';
+      b.textContent=w;
+      b.addEventListener('click',function(){ whole=w; renderAll(); });
+      wholeWrap.appendChild(b);
+    });
+  }
+  function renderResult(){
+    var p=FRACS[fi][0], q=FRACS[fi][1];
+    var one=whole/q, ans=one*p;
+    var calc=whole+' ÷ '+q+' = '+one+'  →  × '+p+' = <span class="res">'+ans+'</span>';
+    var why='Paydaya böldün: '+q+' eşit parça, biri '+one+'. Payla çarptın: '+p+' parça = '+ans+'.';
+    resultEl.innerHTML='<div class="calc">'+calc+'</div><div class="why">'+why+'</div>'
+      +'<div class="eye">Önce bir parça, sonra kaç parça. Hep bu sırada.</div>';
+  }
+  function renderAll(){ renderFracs(); renderWholes(); renderResult(); }
+  renderAll();
+
+  function wire(id, okMsg, noMsg){
+    var box=document.getElementById(id), fb=box.querySelector('.fb');
+    box.querySelectorAll('.opt').forEach(function(o){
+      o.addEventListener('click',function(){
+        var ok=o.dataset.ok==='1';
+        if(ok){ o.classList.add('right'); fb.className='fb ok'; fb.textContent=okMsg;
+          box.querySelectorAll('.opt').forEach(function(x){x.style.pointerEvents='none';}); }
+        else { o.classList.add('wrong'); fb.className='fb no'; fb.textContent=noMsg; o.style.pointerEvents='none'; }
+      });
+    });
+  }
+  wire('q1','Doğru: 30 ÷ 5 = 6 (bir parça), × 3 = 18 kız.',
+       'Önce paydaya böl: 30 ÷ 5 = 6. Sonra payla çarp: × 3 = 18.');
+  wire('q2','Doğru: 2/3 = 4.000 ise 1/3 = 2.000; tamamı (3/3) = 6.000 TL.',
+       'Ters yönden git: ödenen 2 parça 4.000 → bir parça 2.000 → üç parça (tamamı) 6.000.');
+})();
+</script>
+</body>
+</html>

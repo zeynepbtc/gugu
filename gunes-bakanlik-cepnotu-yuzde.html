@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kararsız İşler Bakanlığı — Cep Notu: Yüzde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --room:#15120e; --desk-lit:#322a22; --desk-dim:#1d1812;
+    --paper:#ecece4; --paper-edge:#dedfd4; --graphite:#3b3a37; --graphite-soft:#6f6c66;
+    --pencil-blue:#4e6b82; --green:#5f8a6a; --lamp:#edb961; --stamp:#9a4f43; --cream:#ece5d8;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font-family:"Hanken Grotesk",system-ui,sans-serif;background:radial-gradient(70% 60% at 50% 30%, var(--desk-lit), #241d15 50%, var(--desk-dim) 85%),linear-gradient(180deg,#241d15,#1a150f);color:var(--cream);overflow:hidden}
+  .noise{position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:60;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .vignette{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 220px 60px rgba(0,0,0,.6)}
+
+  .stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:26px 22px;overflow:visible}
+  .paper{position:relative;width:min(820px,94%);min-height:min(58vh,470px);display:flex;flex-direction:column;border-radius:5px;overflow:hidden;background:linear-gradient(160deg,var(--paper),var(--paper-edge));box-shadow:0 34px 80px rgba(0,0,0,.55);opacity:0;transform:translateY(10px) scale(.98);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1)}
+  .paper.in{opacity:1;transform:none}
+  .letterhead{flex:0 0 auto;padding:12px 18px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;color:#8a7c59;border-bottom:1px solid rgba(120,110,80,.25)}
+  .docbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 28px 30px}
+  .doctext{max-width:660px;text-align:center;font-size:22px;line-height:1.55;color:var(--graphite)}
+  .docprompt{max-width:640px;text-align:center;font-size:20px;line-height:1.5;color:var(--graphite);font-weight:600}
+  .doctext .who,.docprompt .who{color:var(--pencil-blue);font-weight:600}
+  .docnote{max-width:560px;text-align:center;font-size:15.5px;line-height:1.5;color:#6a6258}
+
+  .pgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;width:min(260px,72%);margin:2px auto;animation:fadeUp .45s ease}
+  .pcell{aspect-ratio:1;border-radius:2px;background:rgba(60,55,45,.10);transition:background .25s}
+  .pcell.on{background:var(--lamp)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .chiprow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .chiplabel{font-size:13px;color:var(--graphite-soft);margin-right:2px;align-self:center}
+  .chip{font-family:inherit;font-size:15px;font-weight:600;padding:8px 14px;border-radius:22px;border:1px solid rgba(60,55,45,.3);background:#fff;color:var(--graphite);cursor:pointer;transition:background .15s}
+  .chip.on{background:var(--pencil-blue);color:#fff;border-color:transparent}
+  .mout{font-size:24px;font-weight:800;color:var(--graphite);text-align:center}
+  .mhint{font-size:15px;color:#6a6258;text-align:center}
+  .mtip{font-size:13px;color:#8a8275;text-align:center;max-width:540px;font-style:italic;line-height:1.45}
+
+  .actions{display:flex;flex-direction:column;align-items:center;gap:11px;margin-top:8px}
+  .nudge{font-size:14.5px;color:var(--stamp);opacity:0;transition:opacity .4s;text-align:center;max-width:560px;line-height:1.45}
+  .nudge.show{opacity:.95}
+  .ctrls{display:flex;gap:11px;flex-wrap:wrap;justify-content:center}
+  button.btn{font-family:inherit;font-size:16px;font-weight:600;color:var(--graphite);background:#fff;border:1px solid rgba(60,55,45,.28);padding:13px 22px;border-radius:9px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.1);transition:transform .15s, box-shadow .2s}
+  button.btn:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(0,0,0,.15)}
+  button.btn:focus-visible{outline:2px solid var(--pencil-blue);outline-offset:3px}
+  button.btn.go{background:var(--pencil-blue);color:#fff;border-color:transparent}
+  button.btn.go:hover{background:#5f7e95}
+  @media (max-width:720px){
+    .stage{align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 10px 22px}
+    .paper{width:100%;min-height:auto}
+    .docbody{padding:22px 16px 24px;gap:12px}
+    .doctext{font-size:19px}.docprompt{font-size:17px}
+    .actions{width:100%}.ctrls{flex-direction:column;width:100%}
+    button.btn{font-size:15px;padding:13px 18px;width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="vignette"></div>
+<div class="stage">
+  <div class="paper" id="paper">
+    <div class="letterhead"><span>KARARSIZ İŞLER BAKANLIĞI · CEP NOTU</span><span>YÜZDE</span></div>
+    <div class="docbody" id="docbody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var docbody=document.getElementById('docbody'), paper=document.getElementById('paper');
+  var ctrls=null, nudge=null;
+  function setNudge(s){ if(!nudge) return; nudge.innerHTML=s||''; nudge.classList.toggle('show',!!s); }
+  function elDiv(cls,html){ var d=document.createElement('div'); d.className=cls; if(html!=null) d.innerHTML=html; return d; }
+
+  function gridEl(pct){
+    var g=elDiv('pgrid',null);
+    for(var i=0;i<100;i++){ var c=elDiv('pcell',null); if(i<pct) c.className='pcell on'; g.appendChild(c); }
+    return g;
+  }
+  function buildGrid(prompt,pct,note){
+    if(prompt) docbody.appendChild(elDiv('docprompt',prompt));
+    docbody.appendChild(gridEl(pct));
+    if(note) docbody.appendChild(elDiv('docnote',note));
+  }
+  function buildText(html){ docbody.appendChild(elDiv('doctext',html)); }
+
+  function buildMachine(prompt){
+    if(prompt) docbody.appendChild(elDiv('docprompt',prompt));
+    var nums=[40,80,200], pcts=[5,10,15,20,25,50];
+    var state={num:80,pct:10};
+    var rowN=elDiv('chiprow',null); rowN.appendChild(elDiv('chiplabel','Sayı:'));
+    var rowP=elDiv('chiprow',null); rowP.appendChild(elDiv('chiplabel','Yüzde:'));
+    var out=elDiv('mout',null), hint=elDiv('mhint',null), tip=elDiv('mtip','Kısayol: %50 = yarısı · %25 = çeyreği · %5 = %10’un yarısı · her +5 puan, %5 kadar ekler.'), gridWrap=elDiv('',null);
+    function hintFor(num,pct,ten,res){
+      var base='%10 = '+num+' ÷ 10 = <b>'+ten+'</b>. ';
+      var b;
+      if(pct===10) b='%10’u bulduk: <b>'+res+'</b>. (Hepsi bu — sadece 10’a böl.)';
+      else if(pct===20) b='%20 = %10’un <b>2 katı</b> = '+ten+' × 2 = <b>'+res+'</b>.';
+      else if(pct===50) b='%50 = %10’un <b>5 katı</b> (yani yarısı) = <b>'+res+'</b>.';
+      else if(pct===5)  b='%5 = %10’un <b>yarısı</b> = '+ten+' ÷ 2 = <b>'+res+'</b>.';
+      else if(pct===15) b='%15 = %10 + %5 = '+ten+' + '+(ten/2)+' = <b>'+res+'</b>.';
+      else if(pct===25) b='%25 = <b>çeyreği</b> = %10 + %10 + %5 = '+ten+' + '+ten+' + '+(ten/2)+' = <b>'+res+'</b>.';
+      else b='%'+pct+' = <b>'+res+'</b>.';
+      return base+b;
+    }
+    function render(){
+      var res=state.num*state.pct/100, ten=state.num/10;
+      out.innerHTML=state.num+'’in <b>%'+state.pct+'</b>’i = <b style="color:var(--pencil-blue)">'+res+'</b>';
+      hint.innerHTML=hintFor(state.num,state.pct,ten,res);
+      gridWrap.innerHTML=''; gridWrap.appendChild(gridEl(state.pct));
+      Array.prototype.forEach.call(rowN.querySelectorAll('.chip'),function(b){ b.classList.toggle('on', +b.dataset.v===state.num); });
+      Array.prototype.forEach.call(rowP.querySelectorAll('.chip'),function(b){ b.classList.toggle('on', +b.dataset.v===state.pct); });
+    }
+    nums.forEach(function(v){ var b=document.createElement('button'); b.className='chip'; b.type='button'; b.textContent=v; b.dataset.v=v; b.addEventListener('click',function(){state.num=v;render();}); rowN.appendChild(b); });
+    pcts.forEach(function(v){ var b=document.createElement('button'); b.className='chip'; b.type='button'; b.textContent='%'+v; b.dataset.v=v; b.addEventListener('click',function(){state.pct=v;render();}); rowP.appendChild(b); });
+    docbody.appendChild(rowN); docbody.appendChild(rowP);
+    docbody.appendChild(out); docbody.appendChild(hint); docbody.appendChild(tip); docbody.appendChild(gridWrap);
+    render();
+  }
+
+  var STEPS={
+    intro:{view:'grid', pct:20,
+      html:'Yüzde korkutucu görünür ama aslında tek bir şey demek: <span class="who">yüz parçadan kaçı.</span> İşte “%20”: yüz kareden yirmisi.',
+      note:'Hepsi bu. Bir canavar değil, bir oran.',
+      b:[{t:'Peki nasıl hesaplanır? →',go:'trick',cls:'go'}]},
+    trick:{html:'Bütün sır şu: önce <span class="who">%10</span>’u bul, gerisini ondan kur. %10 bulmak kolay: <b>sayıyı 10’a böl.</b><br>Mesela 80’in %10’u → 8. %20 mi? İki katı: 16. %5 mi? Yarısı: 4.',
+      b:[{t:'Bir oynayalım →',go:'machine',cls:'go'}]},
+    machine:{view:'machine', html:'Yüzde Makinesi. Bir sayı ve bir yüzde seç; nasıl kurulduğunu gör.',
+      b:[{t:'Hazırım, beni sına →',go:'p1',cls:'go'}]},
+    p1:{html:'<b>Soru 1.</b> Kantin, 200 liralık siparişte %10 indirim yapıyor. Kaç lira iner?',
+      b:[{t:'20 lira',go:'p2',cls:'go'},
+         {t:'2 lira',wrong:true,nudge:'Az kaldı. %10 = 10’a bölmek. 200 ÷ 10 = 20.'},
+         {t:'100 lira',wrong:true,nudge:'O %50 olurdu. %10 çok daha küçük: 200 ÷ 10 = 20.'}]},
+    p2:{html:'<b>Soru 2.</b> Telefon 800 lira, %25 peşinat isteniyor. Peşinat kaç lira?',
+      b:[{t:'200 lira',go:'p3',cls:'go'},
+         {t:'80 lira',wrong:true,nudge:'O sadece %10 (800 ÷ 10 = 80). %25 = çeyrek = 800 ÷ 4 = 200.'},
+         {t:'400 lira',wrong:true,nudge:'O yarısı, yani %50. %25 onun yarısı kadar: 200.'}]},
+    p3:{html:'<b>Soru 3.</b> 40 soruluk sınavda soruların %15’ini boş bıraktın. Kaç soru boş?',
+      b:[{t:'6 soru',go:'trap',cls:'go'},
+         {t:'15 soru',wrong:true,nudge:'15 bir yüzde işareti, soru sayısı değil. %10 = 4, %5 = 2 → %15 = 6.'},
+         {t:'4 soru',wrong:true,nudge:'O sadece %10 (40 ÷ 10 = 4). %15 = %10 + %5 = 4 + 2 = 6.'}]},
+    trap:{html:'<b>Son soru.</b> Bir mağaza bağırıyor: “%50 indirim! Üstüne BİR %50 DAHA!” Yani bedava mı?',
+      b:[{t:'Hayır, toplam %75 iner',go:'close',cls:'go'},
+         {t:'Evet, bedava!',wrong:true,nudge:'En tatlı tuzak bu. İlk %50 fiyatı yarıya indirir; ikinci %50 ise kalanın yarısı. 100 → 50 → 25.'},
+         {t:'Hayır, %100’den fazla iner',wrong:true,nudge:'Bedavadan ucuz olmaz. 100 → 50 → 25; yani %75 iner.'}]},
+    close:{html:'Yüzde artık bir canavar değil, bir cep hilesi: <span class="who">%10’u bul, gerisini ondan kur.</span><br>Ve unutma: “indirim üstüne indirim” asla “bedava” demek değildir.',
+      b:[{t:'Bitti',go:'done'}]}
+  };
+
+  function render(key){
+    var s=STEPS[key];
+    if(!s){ return; }
+    docbody.innerHTML='';
+    if(s.view==='grid'){ buildGrid(s.html,s.pct,s.note); }
+    else if(s.view==='machine'){ buildMachine(s.html); }
+    else { buildText(s.html); }
+    var actions=elDiv('actions',null);
+    nudge=elDiv('nudge',null); actions.appendChild(nudge);
+    ctrls=elDiv('ctrls',null); actions.appendChild(ctrls);
+    (s.b||[]).forEach(function(b){
+      var el=document.createElement('button'); el.className='btn'+(b.cls?' '+b.cls:'');
+      el.textContent=b.t;
+      el.addEventListener('click',function(){
+        if(b.wrong){ setNudge(b.nudge||'Tekrar dene.'); return; }
+        if(b.go==='done'){ docbody.innerHTML=''; buildText('Cep notu kapandı. Bir dahaki “%kaç?” gördüğünde paniğe değil, 10’a böl.'); return; }
+        if(b.go) render(b.go);
+      });
+      ctrls.appendChild(el);
+    });
+    docbody.appendChild(actions);
+  }
+
+  // aç
+  requestAnimationFrame(function(){ paper.classList.add('in'); });
+  render('intro');
+})();
+</script>
+</body>
+</html>

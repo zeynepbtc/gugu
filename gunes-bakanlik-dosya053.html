@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kararsız İşler Bakanlığı — DOSYA 053</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --room:#15120e; --desk-lit:#322a22; --desk-dim:#1d1812;
+    --paper:#ecece4; --paper-edge:#dedfd4; --graphite:#3b3a37; --graphite-soft:#6f6c66;
+    --pencil-blue:#4e6b82; --green:#5f8a6a; --lamp:#edb961; --kraft:#b9a47e; --kraft-dark:#9c8961; --stamp:#9a4f43;
+    --cream:#ece5d8; --cream-soft:#a89f8f;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--cream);background:var(--room);overflow:hidden}
+  .noise{position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:60;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  .landing{position:fixed;inset:0;z-index:40;background:radial-gradient(80% 70% at 50% 32%, #1c1810, #0d0b08);transition:opacity 1s ease}
+  .landing[hidden]{display:none}
+  .landing.gone{opacity:0;pointer-events:none}
+  .title{position:absolute;top:8%;left:0;right:0;text-align:center;font-weight:800;letter-spacing:.18em;font-size:clamp(14px,3.2vw,24px);color:var(--lamp);opacity:.92}
+  .lore{position:absolute;inset:0;display:block;cursor:pointer}
+  .loreline{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(600px,88%);margin:0;text-align:center;font-size:clamp(19px,2.8vw,25px);line-height:1.6;color:var(--cream);opacity:0;transition:opacity .3s ease;pointer-events:none}
+  .loreline.show{opacity:1}
+  .advance{position:absolute;bottom:13%;left:0;right:0;text-align:center;font-size:13px;color:var(--cream-soft);letter-spacing:.04em;animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.4}50%{opacity:.85}}
+  .skip{position:absolute;right:20px;bottom:18px;z-index:3;font-size:12.5px;color:var(--cream-soft);background:none;border:0;border-bottom:1px dashed rgba(168,159,143,.5);cursor:pointer;font-family:inherit}
+  .skip:hover{color:var(--cream)}
+  .call{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:4px}
+  .call.show{display:flex}
+  .call .name{font-weight:800;letter-spacing:.16em;font-size:clamp(36px,9vw,72px);color:var(--cream);opacity:0;animation:fadeup .8s ease forwards}
+  .call .who-text{max-width:480px;margin-top:14px;font-size:clamp(16px,2.5vw,19px);color:var(--lamp);line-height:1.55;opacity:0;animation:fadeup .8s ease .5s forwards}
+  .call .desk-note{max-width:470px;margin-top:16px;font-size:15px;color:var(--cream-soft);line-height:1.55;opacity:0;animation:fadeup .8s ease 1.3s forwards}
+  .call .enter{margin-top:24px;opacity:0;animation:fadeup .8s ease 2s forwards}
+  @keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.call .name,.call .who-text,.call .desk-note,.call .enter{animation:none;opacity:1}.advance{animation:none;opacity:.6}}
+
+  .scene{position:fixed;inset:0;overflow:hidden;background:radial-gradient(70% 60% at 50% 32%, var(--desk-lit) 0%, #2a2219 45%, var(--desk-dim) 80%),linear-gradient(180deg,#241d15,#1a150f)}
+  .vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 220px 60px rgba(0,0,0,.7)}
+  .lamp{position:absolute;left:50%;top:30%;width:150%;height:150%;transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(closest-side, rgba(237,185,97,.20), rgba(237,185,97,.05) 46%, transparent 70%);opacity:.5;transition:opacity 1.2s ease, top 1.2s ease}
+  .scene.lit .lamp{opacity:1}
+  .scene.dim .lamp{opacity:.28;top:34%}
+  .obj{position:absolute;opacity:.9;filter:saturate(.9) brightness(.96)}
+  .mug{right:11%;bottom:15%;width:56px;height:52px;border-radius:6px 6px 8px 8px;background:linear-gradient(180deg,#6f6a62,#4c4842);box-shadow:0 12px 22px rgba(0,0,0,.4)}
+  .mug::after{content:"";position:absolute;right:-12px;top:11px;width:18px;height:22px;border:5px solid #5a564f;border-radius:50%}
+  .stack{left:9%;bottom:14%;width:150px;height:26px;border-radius:3px;background:linear-gradient(90deg,#4a3a55 0 30%,#5a4632 30% 64%,#46484f 64% 100%);box-shadow:0 14px 26px rgba(0,0,0,.45);transform:rotate(-1deg)}
+  .folder{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%) rotate(-1.5deg);width:340px;height:236px;border:0;padding:0;cursor:pointer;border-radius:4px;background:linear-gradient(160deg,var(--kraft),var(--kraft-dark));box-shadow:0 26px 56px rgba(0,0,0,.5);transition:transform .5s ease, box-shadow .5s ease}
+  .folder::before{content:"";position:absolute;left:18px;top:-16px;width:120px;height:20px;border-radius:6px 6px 0 0;background:var(--kraft);box-shadow:0 -3px 6px rgba(0,0,0,.2)}
+  .folder:hover,.folder:focus-visible{transform:translate(-50%,-50%) rotate(-1deg) translateY(-4px);box-shadow:0 32px 70px rgba(0,0,0,.55),0 0 0 1px rgba(237,185,97,.35)}
+  .folder:focus-visible{outline:2px solid var(--lamp);outline-offset:5px}
+  .folder .agency{position:absolute;left:22px;top:24px;font-size:11px;letter-spacing:.16em;color:#5e5234;opacity:.8;font-weight:600}
+  .folder .no{position:absolute;left:22px;top:58px;font-family:"Caveat",cursive;font-size:46px;color:#4a3f24;line-height:.9}
+  .folder .ti{position:absolute;left:24px;top:116px;font-size:15px;color:#5e5234}
+  .folder .stamp{position:absolute;right:18px;bottom:20px;border:2px solid var(--stamp);color:var(--stamp);font-size:12px;font-weight:700;letter-spacing:.12em;padding:5px 9px;border-radius:3px;transform:rotate(-9deg);opacity:.62}
+  .folder .closed{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-7deg);border:3px solid var(--stamp);color:var(--stamp);font-size:22px;font-weight:700;letter-spacing:.2em;padding:8px 18px;border-radius:4px;opacity:0;transition:opacity .8s ease}
+  .folder.done .closed{opacity:.78}
+  .folder.done .stamp{opacity:.3}
+  .wiggle{animation:wig .5s ease}
+  @keyframes wig{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+  .hint{position:absolute;left:0;right:0;bottom:6%;text-align:center;font-size:13.5px;color:rgba(236,229,216,.5);transition:opacity .6s;padding:0 16px}
+  .hint.flash{animation:flash 1s ease}
+  @keyframes flash{0%,100%{opacity:.5}30%{opacity:1;color:var(--lamp)}}
+  .scene.open .hint{opacity:0}
+  .closing{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:min(600px,88%);text-align:center;font-size:16px;line-height:1.55;color:var(--cream);opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+  .closing.show{opacity:.86;pointer-events:auto}
+  .closing .again{display:inline-block;margin-top:18px;font-size:13px;color:var(--cream-soft);border-bottom:1px dashed rgba(168,159,143,.5);cursor:pointer}
+  .closing .again:hover{color:var(--cream)}
+
+  .overlay{position:absolute;inset:0;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 50% 10%, rgba(0,0,0,.28), rgba(0,0,0,.55));opacity:0;transition:opacity .55s ease}
+  .overlay.show{opacity:1}
+  .overlay[hidden]{display:none}
+  .overlay.tap{cursor:pointer}
+  .stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:26px 22px;min-height:0;overflow:visible}
+  .paper{position:relative;width:min(880px,94%);min-height:min(58vh,480px);height:auto;display:flex;flex-direction:column;border-radius:5px;overflow:hidden;background:linear-gradient(160deg,var(--paper),var(--paper-edge));box-shadow:0 34px 80px rgba(0,0,0,.55);transform:scale(.96) rotate(-.5deg);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .55s ease}
+  .overlay.show .paper{transform:scale(1) rotate(-.5deg);opacity:1}
+  .sheet{position:relative;width:min(880px,94%)}
+  .sheet .paper{width:100%;position:relative;z-index:1}
+  .folderback{position:absolute;inset:-16px -12px -22px -18px;z-index:0;border-radius:4px 10px 10px 10px;background:linear-gradient(165deg,#c2ad84,#a78f63);transform:rotate(-1.1deg);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+  .folderback::before{content:"";position:absolute;left:34px;top:-15px;width:118px;height:21px;border-radius:9px 9px 0 0;background:#c8b488}
+  .clip{position:absolute;left:26px;top:-15px;z-index:3;text-align:center}
+  .clip .clamp{display:block;width:30px;height:13px;margin:0 auto -6px;background:linear-gradient(#7d7d7d,#4f4f4f);border-radius:3px 3px 2px 2px;box-shadow:0 2px 3px rgba(0,0,0,.35)}
+  .clip .tag{display:inline-block;background:#efe7d0;border:1px solid #d8cba6;border-radius:3px;padding:7px 12px 8px;font-size:10px;letter-spacing:.12em;color:#6a5d3c;line-height:1.5;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+  .clip .tag b{display:block;font-family:"Caveat",cursive;font-size:17px;letter-spacing:0;color:#473c22;font-weight:700}
+  .postit{position:absolute;z-index:3;width:124px;padding:11px 12px;font-family:"Caveat",cursive;font-size:15.5px;line-height:1.3;color:#4a3f22;box-shadow:0 8px 18px rgba(0,0,0,.28)}
+  .postit b{font-weight:700}
+  .postit.p1{right:-34px;top:34px;transform:rotate(4deg);background:#e9d28a}
+  .postit.p2{left:-30px;bottom:46px;transform:rotate(-5deg);background:#cfe0d6}
+  .mute{position:absolute;top:12px;right:14px;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid rgba(236,229,216,.3);background:rgba(20,16,12,.5);color:var(--cream);font-size:15px;cursor:pointer}
+  .mute.off{opacity:.4}
+  .letterhead{flex:0 0 auto;padding:12px 18px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;color:#8a7c59;border-bottom:1px solid rgba(120,110,80,.25)}
+  .docbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 28px 30px;overflow:visible}
+  .doctext{max-width:680px;text-align:center;font-size:23px;line-height:1.55;color:var(--graphite)}
+  .docprompt{max-width:660px;text-align:center;font-size:20px;line-height:1.5;color:var(--graphite);font-weight:600}
+  .doctext .who,.docprompt .who{color:var(--pencil-blue);font-weight:600}
+  .docnote{max-width:590px;text-align:center;font-size:16px;line-height:1.5;color:#6a6258}
+  .ledger{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;animation:fadeUp .5s ease}
+  .hitcard{width:min(560px,96%);background:#fffdf6;border:1px solid rgba(237,185,97,.6);border-left:3px solid var(--lamp);border-radius:5px;padding:9px 14px;box-shadow:0 5px 14px rgba(0,0,0,.13)}
+  .hitcard .tag{font-size:10px;letter-spacing:.14em;color:#b0832f;font-weight:800;text-transform:uppercase}
+  .hitcard .txt{font-size:16px;color:var(--graphite);margin-top:1px}
+  .tilegrid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;width:min(420px,96%);margin:2px auto;animation:fadeUp .5s ease}
+  .tile{aspect-ratio:1;border-radius:3px;background:rgba(60,55,45,.10)}
+  .tile.hit{background:var(--lamp);color:#5a4410;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 2px 6px rgba(237,185,97,.5)}
+  .tally{font-size:16px;color:var(--graphite);text-align:center;max-width:560px;font-weight:600;line-height:1.5}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .expert{width:min(580px,96%);text-align:left;background:#fffdf6;border:1px solid rgba(60,60,55,.16);border-left:3px solid var(--graphite-soft);border-radius:4px;padding:10px 14px;cursor:pointer;box-shadow:0 5px 12px rgba(0,0,0,.14);transition:transform .15s, box-shadow .15s, opacity .3s}
+  .expert:hover{transform:translateY(-1px);box-shadow:0 8px 16px rgba(0,0,0,.18)}
+  .expert:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+  .expert .role{font-size:10.5px;letter-spacing:.1em;color:#9a8c63;font-weight:700;text-transform:uppercase}
+  .expert .line{font-size:16px;color:var(--graphite);margin-top:3px;line-height:1.4}
+  .expert .diag{display:none;font-size:13.5px;color:#6a4f48;margin-top:7px;padding-top:7px;border-top:1px dashed rgba(120,90,80,.35);line-height:1.45}
+  .expert.seen{opacity:.55;cursor:default;border-left-color:var(--stamp)}
+  .expert.seen .diag{display:block}
+  .qcard{width:min(580px,96%);background:#fffbf0;border:1px solid rgba(60,60,55,.18);border-radius:8px;padding:18px 20px;box-shadow:0 8px 20px rgba(0,0,0,.12);text-align:left}
+  .qstem{font-size:18.5px;font-weight:700;color:var(--graphite);margin-bottom:14px;line-height:1.45}
+  .qopt{display:flex;gap:10px;padding:9px 12px;border-radius:6px;font-size:16px;color:var(--graphite);border:1px solid transparent;margin:3px 0;transition:background .25s,border-color .25s}
+  .qopt .lbl{font-weight:800;color:var(--graphite-soft);flex:0 0 auto}
+  .qopt.trap{background:rgba(154,79,67,.14);border-color:var(--stamp)}
+  .qopt.answer{background:rgba(95,138,106,.16);border-color:var(--green)}
+  .actions{display:flex;flex-direction:column;align-items:center;gap:11px;margin-top:6px}
+  .nudge{font-size:14.5px;color:var(--stamp);opacity:0;transition:opacity .4s;text-align:center;max-width:560px;line-height:1.45}
+  .nudge.show{opacity:.95}
+  .ctrls{display:flex;gap:11px;flex-wrap:wrap;justify-content:center}
+  .ctrls.bump{animation:bump .35s ease}
+  @keyframes bump{0%,100%{transform:none}40%{transform:translateY(-3px)}}
+  button.btn{font-family:"Hanken Grotesk",sans-serif;font-size:16px;font-weight:600;color:var(--graphite);background:#fff;border:1px solid rgba(60,55,45,.28);padding:13px 24px;border-radius:9px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.1);transition:transform .15s, background .2s, box-shadow .2s}
+  button.btn:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(0,0,0,.15)}
+  button.btn:focus-visible{outline:2px solid var(--pencil-blue);outline-offset:3px}
+  button.btn.go{background:var(--pencil-blue);color:#fff;border-color:transparent}
+  button.btn.go:hover{background:#5f7e95}
+  button.btn.ghost{background:transparent;color:var(--graphite-soft);border:1px dashed rgba(60,55,45,.42);box-shadow:none}
+  button.btn.ghost:hover{background:rgba(60,55,45,.05)}
+  @media (max-width:720px){
+    .obj{display:none}
+    .stage{align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 10px 22px}
+    .sheet{width:100%}
+    .paper{width:100%;min-height:auto}
+    .postit{display:none}
+    .folderback{inset:-8px -6px -12px -8px}
+    .clip{left:14px}
+    .docbody{padding:22px 16px 24px;gap:12px}
+    .doctext{font-size:19px}
+    .docprompt{font-size:17px}
+    .docnote{font-size:14.5px}
+    .expert{width:100%}
+    .expert .line{font-size:15px}
+    .hitcard{width:100%}
+    .qcard{width:100%;padding:14px}
+    .qstem{font-size:16px}
+    .qopt{font-size:14.5px;padding:8px 10px}
+    .actions{width:100%}
+    .ctrls{flex-direction:column;width:100%}
+    button.btn{font-size:15px;padding:13px 18px;width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+
+<div class="landing" id="landing">
+  <div class="title">KARARSIZ İŞLER BAKANLIĞI</div>
+  <div class="lore" id="lore"></div>
+  <div class="advance" id="advance">devam etmek için dokun →</div>
+  <button class="skip" id="skip">geç →</button>
+  <div class="call" id="call">
+    <div class="name">GÜNEŞ</div>
+    <div class="who-text">Sen, hâlâ durup düşünebilen birkaç kişiden birisin. Ne her şeyden çok eminsin, ne de hiç karar veremiyorsun. Bakanlık tam bu yüzden seni başa geçirdi.</div>
+    <div class="desk-note">Köşedeki masa senin. Kapında “Dur Bir Düşüneyim Uzmanı” tabelası. Dosyalar birikmiş, kahve makinesi hâlâ bozuk.</div>
+    <div class="enter"><button class="btn go" id="enter">Göreve başla →</button></div>
+  </div>
+</div>
+
+<div class="scene" id="scene">
+  <div class="lamp"></div>
+  <div class="vignette"></div>
+  <div class="obj mug"></div>
+  <div class="obj stack"></div>
+  <button class="folder" id="folder" aria-label="DOSYA 053'ü aç">
+    <span class="agency">KARARSIZ İŞLER BAKANLIĞI</span>
+    <span class="no">053</span>
+    <span class="ti">Talihli Falcı</span>
+    <span class="stamp">OLASILIK?</span>
+    <span class="closed">KAPANDI</span>
+  </button>
+  <p class="hint" id="hint">Masanda yeni bir dosya: 053. Üstüne bir kâhin broşürü iliştirilmiş: “HER DEDİĞİM ÇIKIYOR!”</p>
+  <div class="closing" id="closing"><span id="closingText"></span><span class="again" id="again" role="button" tabindex="0">dosyayı tekrar aç</span></div>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="stage">
+      <button class="mute" id="muteBtn" type="button" aria-label="sesi aç/kapat">♪</button>
+      <div class="sheet">
+        <div class="folderback" aria-hidden="true"></div>
+        <div class="paper" id="paper">
+          <div class="letterhead"><span>KARARSIZ İŞLER BAKANLIĞI</span><span>DOSYA 053</span></div>
+          <div class="docbody" id="docbody"></div>
+        </div>
+        <div class="clip" aria-hidden="true"><span class="clamp"></span><span class="tag">DOSYA 053<b>Talihli Falcı</b></span></div>
+        <div class="postit p1" aria-hidden="true">Madam Z’nin broşürü:<br>“HER DEDİĞİM ÇIKIYOR”</div>
+        <div class="postit p2" aria-hidden="true">küçük not:<br>peki <b>kaç şey</b> dedi?</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* ---- ses: yalnız klasör açılışı, yumuşak (sert vuruş yok) ---- */
+  var AC=null, MUTED=false;
+  try{ MUTED = localStorage.getItem('kib:mute')==='1'; }catch(e){}
+  function ac(){ try{ if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); } if(AC.state==='suspended') AC.resume(); }catch(e){ AC=null; } return AC; }
+  function sndOpen(){ if(MUTED) return; var c=ac(); if(!c) return; try{
+    var dur=0.42, n=Math.floor(c.sampleRate*dur), buf=c.createBuffer(1,n,c.sampleRate), d=buf.getChannelData(0);
+    for(var i=0;i<n;i++){ var w=Math.sin(Math.PI*i/n); d[i]=(Math.random()*2-1)*w*w; }
+    var src=c.createBufferSource(); src.buffer=buf;
+    var lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1100; lp.Q.value=0.4;
+    var g=c.createGain(); g.gain.value=0.05;
+    src.connect(lp); lp.connect(g); g.connect(c.destination); src.start();
+  }catch(e){} }
+  ['pointerdown','keydown','touchstart'].forEach(function(ev){ document.addEventListener(ev,function o(){ ac(); document.removeEventListener(ev,o); }); });
+  var $=function(id){return document.getElementById(id);};
+  var landing=$('landing'),lore=$('lore'),advance=$('advance'),call=$('call'),
+      scene=$('scene'),folder=$('folder'),overlay=$('overlay'),
+      closing=$('closing'),closingText=$('closingText'),docbody=$('docbody');
+
+  var PAGES=[
+    'Eskiden bilgi azdı. İnsanlar az şey bilirdi ama bildiğinin üstüne uzun uzun düşünürdü.',
+    'Sonra bilgi taştı. Her sorunun cevabı herkesin cebindeydi. Ama tuhaf bir şey oldu: bu kadar cevabın arasında insanlar düşünmeyi bıraktı.',
+    'Bir kısmı her şeyden emin oldu; akıllarına ilk geleni doğru sandılar. Buna ÇES dediler — Çok Eminim Sendromu.',
+    'Bir kısmı da hiçbir şeye karar veremez oldu; sürekli “belki şudur, belki budur” deyip durdular. Buna da ÇKS dediler — Çok Kararsızım Sendromu.',
+    'İkisinin arasındaki o sakin yer — durup düşünmek — neredeyse kayboldu.',
+    'İşte o sırada, son bir çare olarak, Kararsız İşler Bakanlığı kuruldu.'
+  ];
+  var pi=-1, loreBusy=false;
+  function gotoLine(txt){
+    loreBusy=true;
+    var FADE=260;
+    var old=lore.querySelector('.loreline.show');
+    if(old){ old.classList.remove('show'); setTimeout(function(){ if(old&&old.parentNode) old.parentNode.removeChild(old); }, FADE+40); }
+    setTimeout(function(){
+      var p=document.createElement('p');
+      p.className='loreline'; p.textContent=txt;
+      lore.appendChild(p); void p.offsetWidth; p.classList.add('show');
+      setTimeout(function(){ loreBusy=false; }, FADE);
+    }, old ? FADE+20 : 0);
+  }
+  function nextPage(){
+    if(loreBusy) return;
+    pi++;
+    if(pi>=PAGES.length){ showCall(); return; }
+    gotoLine(PAGES[pi]);
+  }
+  function showCall(){ lore.style.display='none'; advance.style.display='none'; $('skip').style.display='none'; call.classList.add('show'); }
+  lore.addEventListener('click',nextPage);
+  $('skip').addEventListener('click',function(e){e.stopPropagation();showCall();});
+  document.addEventListener('keydown',function(e){ if(landing.hidden)return; if((e.key==='Enter'||e.key===' '||e.key==='ArrowRight')&&!call.classList.contains('show')){e.preventDefault();nextPage();} });
+  $('enter').addEventListener('click',function(){landing.classList.add('gone');setTimeout(function(){landing.hidden=true;},1000);});
+  landing.style.display='none'; setTimeout(openFile,0); /* masadan: doğrudan vakaya */
+
+  /* game */
+  var tapAdvance=null, ctrls=null, nudge=null;
+  function setNudge(s){ if(!nudge) return; nudge.innerHTML=s||''; nudge.classList.toggle('show',!!s); }
+
+  /* MATEMATİK EKİBİ — 041 ile aynı kadro (sabit). Kural gereği doğruyu bilen kişi bu dosyada BAŞKASI. */
+  var EXPERTS=[
+    {role:'Fatura Grafiklerini Çerçeveletenler Loncası üyesi', line:'Açık ki gerçek. Dört büyük kehaneti de tuttu, ben şahidim. Böyle tesadüf olmaz.',
+     diag:'Sadece tutanları saydı. Peki kaç tahmin yaptı, kaçı tutmadı? Onları hiç hesaba katmadı. Aklında kalan birkaç isabete bakıp “kesin gerçek” demek — klasik ÇES.'},
+    {role:'Marketten Fiş Uzunluğu Ölçenler Derneği üyesi', line:'Bir dakika — kaç tahmin yaptığını hiç saymadık. Tutanları konuşuyoruz da, tutmayanlar nerede? Onları da sayalım.', sound:true},
+    {role:'Asansörde Kat Sayanlar Vakfı üyesi', line:'Bence yıldızlardandır. Yıldızlar belli dizilince insanların içine doğar, bilimsel olarak.',
+     diag:'Olmayan bir mekanizma uydurdu, üstüne bir de “bilimsel” dedi. Açıklayamadığı şeye kulağa hoş gelen bir sebep yapıştırmak — yine ÇES.'},
+    {role:'Çay Demlerken Saat Tutanlar Birliği üyesi', line:'Kesin haberlerden bakıyordur. Son zamanlarda herkes her şeyi haberlerden öğreniyor.',
+     diag:'Haberler gerçek, doğru. Ama bu, kâhinin neden “tutmuş gibi” göründüğüyle ilgisiz. Tanıdık ve doğru bir şeyi alakasız yere yapıştırmak — ÇES.'},
+    {role:'Kalemsiz Evden Çıkmayanlar Topluluğu üyesi', line:'Emin değilim; belki gerçek, belki şans, belki tesadüf. Birkaç yüzyıl gözlemlemeden kesin bir şey diyemem.',
+     diag:'İşin öbür ucu: ÇKS. Hiç yanılmaz çünkü hiç karar vermez. Oysa burada gereken yüzyıllar değil; sadece kâhinin defterini açmak.'}
+  ];
+
+  var QSTEM='Bir kâhin bir yıl boyunca 50 tahmin yapmış ve bunların 4’ü doğru çıkmıştır. Buna göre aşağıdakilerden hangisi söylenebilir?';
+  var QOPTS=[
+    ['A','Tahminleri güvenilirdir; çünkü herkesin hatırladığı büyük kehanetleri tutmuştur','trap'],
+    ['B','Bir tahmininin doğru çıkma oranı yaklaşık %8’dir','answer'],
+    ['C','Olasılık %50’dir; çünkü her tahmin ya tutar ya tutmaz',''],
+    ['D','Tahminlerin doğruluğu hesaplanamaz',''],
+    ['E','Tahminlerinin tamamı doğrudur','']
+  ];
+
+  var HITS=[
+    'Bir liman kentinde yangın çıkacak.',
+    'Tanınmış biri görevini bırakacak.',
+    'Kışın bir gün çok soğuk olacak.',
+    'Şehre uzaktan önemli bir misafir gelecek.'
+  ];
+  var HITTILES=[6,18,29,43];
+
+  function elDiv(cls,html){ var d=document.createElement('div'); d.className=cls; if(html!=null) d.innerHTML=html; return d; }
+  function buildText(html){ docbody.appendChild(elDiv('doctext',html)); }
+  function buildMeeting(prompt,go){
+    docbody.appendChild(elDiv('docprompt',prompt));
+    EXPERTS.forEach(function(x){
+      var el=document.createElement('button'); el.className='expert'; el.type='button';
+      el.innerHTML='<div class="role">'+x.role+'</div><div class="line">'+x.line+'</div>'+(x.sound?'':'<div class="diag">'+x.diag+'</div>');
+      el.addEventListener('click',function(){
+        if(x.sound){ render(go); return; }
+        if(el.classList.contains('seen')) return;
+        el.classList.add('seen');
+        setNudge('Aradığın en haklı kişi değil; gerçekten <em>düşünen</em> kişi. Diğerlerine de bak.');
+      });
+      docbody.appendChild(el);
+    });
+  }
+  function buildLedger(prompt,mode,note){
+    if(prompt) docbody.appendChild(elDiv('docprompt',prompt));
+    if(mode==='hits'){
+      var box=elDiv('ledger',null);
+      HITS.forEach(function(h){ box.appendChild(elDiv('hitcard','<div class="tag">Tuttu</div><div class="txt">“'+h+'”</div>')); });
+      docbody.appendChild(box);
+    } else {
+      var grid=elDiv('tilegrid',null);
+      for(var i=0;i<50;i++){
+        var t=elDiv('tile',null);
+        if(HITTILES.indexOf(i)>=0){ t.className='tile hit'; t.textContent='✓'; }
+        grid.appendChild(t);
+      }
+      docbody.appendChild(grid);
+      docbody.appendChild(elDiv('tally','<b>50</b> tahmin yapmış. Tutan: <b>4</b>. Gerisi ya hiç olmamış ya da “büyük bir olay olacak” kadar belirsizmiş.'));
+    }
+    if(note) docbody.appendChild(elDiv('docnote',note));
+  }
+  function buildExam(highlight,note){
+    var q=elDiv('qcard',null);
+    var h='<div class="qstem">'+QSTEM+'</div>';
+    QOPTS.forEach(function(o){
+      var cls='qopt'+(highlight && o[2]===highlight?' '+highlight:'');
+      h+='<div class="'+cls+'"><span class="lbl">'+o[0]+')</span><span>'+o[1]+'</span></div>';
+    });
+    q.innerHTML=h; docbody.appendChild(q);
+    if(note) docbody.appendChild(elDiv('docnote',note));
+  }
+
+  var STEPS={
+    file:{html:'<span class="who">DOSYA 053 — Talihli Falcı.</span><br>Şehrin sevilen kâhini Madam Z her yere afiş asmış: “HER DEDİĞİM ÇIKIYOR!” Dört büyük kehaneti tutmuş; herkes bunları konuşuyor. Belediye onu resmî danışman yapmak üzere. Ama bir vatandaş şüpheli: “Bir şey eksik gibi,” deyip Bakanlığa başvurmuş. Bakanlık konuyu <b>Her Kafadan Bir Ses Derneği</b>’ne havale etti.',
+      b:[{t:'Toplantıya gir →',go:'meeting',cls:'go'}]},
+    meeting:{meet:'meetAfter', html:'<b>Her Kafadan Bir Ses Derneği</b>’nin matematik masası toplandı, üyeler düşüncelerini sundu. Senin işin kâhin sahte mi gerçek mi karar vermek değil; bu masada gerçekten <span class="who">düşüneni</span> bulmak. Kimi dinlersin?'},
+    meetAfter:{html:'İşte bu. Bu üye kâhinin sahte mi gerçek mi olduğunu söylemedi; bir soru sordu — <span class="who">kaç tahmin yaptı, tutmayanlar nerede?</span> Hadi onun defterini açalım.',
+      b:[{t:'Defteri görmeye başla →',go:'gHits',cls:'go'}]},
+    gHits:{view:'ledger', mode:'hits',
+      html:'Herkesin konuştuğu kehanetler bunlar. Dördü de tuttu. Etkileyici, değil mi?',
+      note:'Ama bir soru havada duruyor: bunlar onun yaptığı <b>tek</b> tahminler mi?',
+      b:[{t:'Bütün defteri aç →',go:'gAll',cls:'go'}]},
+    gAll:{view:'ledger', mode:'all',
+      html:'İşte kâhinin bütün bir yılı.',
+      note:'Geleceği bilmiyormuş; bol bol tahmin yapıyormuş, biz sadece <span class="who">tutanları</span> hatırlıyoruz. Buna seçici hafıza deniyor.',
+      b:[{t:'Demek ki? →',go:'concept',cls:'go'}]},
+    concept:{html:'Talihli Falcı geleceği görmüyor. Çok tahmin yapıyor; biz de sadece tutanları hatırlayıp ıskaları unutuyoruz. Bir “tuttu!” duyduğunda asıl soru hep şu: <span class="who">kaç kere denedi?</span> Olasılık da budur — bir şeyin ne kadar olası olduğunu tek bir çarpıcı isabete değil, kaç denemede kaç kez olduğuna bakarak okursun.',
+      b:[{t:'Devam',go:'tyt'}]},
+    tyt:{html:'Bunu çözerken yaptığın şeyin sınavda bir adı var. <span class="who">Aynısı, sınavda nasıl çıkıyor görmek ister misin?</span>',
+      b:[{t:'Dosyayı kapat',go:'close'},{t:'Sınavda nasıl çıkar? →',go:'examQ',cls:'go'}]},
+    examQ:{view:'exam', exam:null, note:'İşte az önce yakaladığın şey — sınavda tam olarak böyle bir soru olarak çıkıyor.',
+      b:[{t:'Çoğu insan ne der? →',go:'examTrap',cls:'go'}]},
+    examTrap:{view:'exam', exam:'trap', note:'Çoğu göz <b>A</b>’ya gider — akılda kalan birkaç büyük isabet öyle hissettirir. Ama bu, kaç kere denediğini görmezden gelir. (C de klasik bir tuzak: “ya olur ya olmaz, demek %50” — olasılık öyle çalışmaz.)',
+      b:[{t:'Peki doğrusu? →',go:'examAnswer',cls:'go'}]},
+    examAnswer:{view:'exam', exam:'answer', note:'Cevap <b>B</b>. 50 tahminden 4’ü → yaklaşık %8 — tıpkı defteri açınca gördüğün oran. Ünlü olan isabetler değil, kaç kere denediği belirler.',
+      b:[{t:'Atlas: Olasılık neden var? →',link:'gunes-bakanlik-atlas-olasilik.html',cls:'go'},{t:'Dosyayı kapat',go:'close'}]}
+  };
+
+  function render(key){
+    var s=STEPS[key];
+    if(!s){ if(key==='close') doClose(); return; }
+    docbody.innerHTML=''; tapAdvance=null; overlay.classList.remove('tap');
+    if(s.on) s.on();
+    if(s.meet){ buildMeeting(s.html,s.meet); }
+    else if(s.view==='ledger'){ buildLedger(s.html,s.mode,s.note); }
+    else if(s.view==='exam'){ buildExam(s.exam,s.note); }
+    else { buildText(s.html); }
+    var actions=elDiv('actions',null);
+    nudge=elDiv('nudge',null); actions.appendChild(nudge);
+    ctrls=elDiv('ctrls',null); actions.appendChild(ctrls);
+    (s.b||[]).forEach(function(b){
+      var el=document.createElement('button');
+      el.className='btn'+(b.cls?' '+b.cls:'')+(b.wrong?' ghost':'');
+      el.textContent=b.t;
+      el.addEventListener('click',function(){
+        if(b.wrong){setNudge(b.nudge||'Bu, defterin söylediği şey değil.');return;}
+        if(b.link){ window.location.href=b.link; return; }
+        if(b.go) render(b.go);
+      });
+      ctrls.appendChild(el);
+    });
+    docbody.appendChild(actions);
+    if(s.b && s.b.length===1 && !s.b[0].wrong){
+      var bb=s.b[0];
+      tapAdvance=function(){ if(bb.go) render(bb.go); };
+      overlay.classList.add('tap');
+    }
+  }
+
+  function openFile(){
+    if(scene.classList.contains('open'))return;
+    scene.classList.add('open','lit');
+    try{var _n=document.querySelector('.no');if(_n)localStorage.setItem('kib:'+_n.textContent.trim(),'open');}catch(e){}
+    overlay.hidden=false;
+    requestAnimationFrame(function(){overlay.classList.add('show');});
+    sndOpen();
+    render('file');
+  }
+  folder.addEventListener('click',openFile);
+
+  overlay.addEventListener('click',function(e){
+    if(overlay.hidden) return;
+    if(e.target.closest('button, .expert')) return;
+    if(tapAdvance){ var f=tapAdvance; tapAdvance=null; overlay.classList.remove('tap'); f(); }
+    else if(ctrls && ctrls.children.length){ ctrls.classList.remove('bump'); void ctrls.offsetWidth; ctrls.classList.add('bump'); }
+  });
+  scene.addEventListener('click',function(e){
+    if(scene.classList.contains('open')) return;
+    if(e.target.closest('#folder')) return;
+    var hn=$('hint'); if(hn){ hn.classList.remove('flash'); void hn.offsetWidth; hn.classList.add('flash'); }
+    folder.classList.remove('wiggle'); void folder.offsetWidth; folder.classList.add('wiggle');
+  });
+
+  function doClose(){
+    overlay.classList.remove('show');
+    setTimeout(function(){
+      overlay.hidden=true;
+      scene.classList.remove('lit');scene.classList.add('dim');
+      folder.classList.add('done');
+      try{var _n=document.querySelector('.no');if(_n)localStorage.setItem('kib:'+_n.textContent.trim(),'closed');}catch(e){}
+      closingText.textContent='Dosya 053 kapandı. Madam Z hâlâ afişlerini asıyor; ama sen artık “her dediği çıkıyor” deyince “peki kaç şey dedi?” diye soruyorsun. Belediye danışmanlık teklifini geri çekti. Sonraki dosya çoktan masanda.';
+      closing.classList.add('show');
+      if(!document.getElementById('toMasa')){var _a=document.createElement('a');_a.id='toMasa';_a.href='gunes-bakanlik-masa.html';_a.textContent='← Masaya dön';_a.style.cssText='display:block;margin-top:14px;font-size:13px;color:var(--cream-soft);text-decoration:none;border-bottom:1px dashed rgba(168,159,143,.5)';closing.appendChild(_a);}
+    },600);
+  }
+  function replay(){
+    docbody.innerHTML='';
+    folder.classList.remove('done');closing.classList.remove('show');
+    scene.classList.remove('open','dim','lit');
+  }
+  var again=$('again');
+  again.addEventListener('click',replay);
+  again.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();replay();}});
+  var muteBtn=document.getElementById('muteBtn');
+  function syncMute(){ if(muteBtn){ muteBtn.classList.toggle('off',MUTED); muteBtn.setAttribute('aria-pressed',MUTED?'true':'false'); } }
+  syncMute();
+  if(muteBtn) muteBtn.addEventListener('click',function(e){ e.stopPropagation(); MUTED=!MUTED; try{localStorage.setItem('kib:mute',MUTED?'1':'0');}catch(e){} syncMute(); if(!MUTED) sndOpen(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kutsal Bilgi Atlası — Ölçek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#efe9dc; --paper-edge:#e3dccb; --graphite:#3b3a37; --graphite-soft:#6f6c66;
+    --pencil-blue:#4e6b82; --green:#5f8a6a; --lamp:#edb961; --stamp:#9a4f43; --cream:#ece5d8; --cream-soft:#a89f8f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--cream);
+    background:radial-gradient(75% 60% at 50% 16%, #322a22, #241d15 54%, #15110c 92%),#15110c;min-height:100vh;
+    display:flex;justify-content:center;padding:30px 18px 56px}
+  .noise{position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:9;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  .card{position:relative;z-index:2;width:100%;max-width:600px;background:linear-gradient(160deg,var(--paper),var(--paper-edge));
+    border-radius:6px;box-shadow:0 34px 80px rgba(0,0,0,.55);padding:30px 30px 34px;color:var(--graphite)}
+  .brand{font-size:11px;letter-spacing:.22em;color:var(--stamp);font-weight:800;text-transform:uppercase}
+  .topic{font-size:clamp(30px,7vw,42px);font-weight:800;line-height:1;margin:6px 0 4px;color:#2c2a26}
+  .sub{font-style:italic;font-size:15px;color:var(--graphite-soft)}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,rgba(60,55,45,.4),transparent);margin:18px 0}
+
+  .scaleart{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 6px}
+  .scaleart .bar{height:6px;width:130px;background:repeating-linear-gradient(90deg,#4e6b82 0 1px,transparent 1px 26px);border-bottom:2px solid #4e6b82}
+  .scaleart .lbl{font-size:12px;font-weight:800;color:var(--pencil-blue)}
+
+  h3{font-family:"Caveat",cursive;font-size:23px;color:var(--stamp);margin:20px 0 4px}
+  p{font-size:16px;line-height:1.62;margin:0 0 10px}
+  .lead{font-size:18px;line-height:1.55;color:#2c2a26}
+  b{color:#2c2a26}
+  .who{color:var(--pencil-blue);font-weight:700}
+  .kapanis{margin-top:18px;font-size:16px;line-height:1.6;border-left:3px solid var(--lamp);padding-left:14px;color:#2c2a26}
+
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:24px;border-top:1px solid rgba(60,55,45,.2);padding-top:14px}
+  .foot .tag{font-size:11px;color:var(--graphite-soft);letter-spacing:.06em}
+  .back{font-size:14px;font-weight:700;color:var(--pencil-blue);text-decoration:none;border-bottom:1px dashed rgba(78,107,130,.5)}
+  .back:hover{color:#395268}
+  .pin{position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:var(--stamp);box-shadow:0 2px 5px rgba(0,0,0,.4),inset 0 -2px 3px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="card">
+  <div class="pin" aria-hidden="true"></div>
+  <div class="brand">Kutsal Bilgi Atlası · Kayıt No Ü-01</div>
+  <div class="topic">Üslü Sayılar</div>
+  <div class="sub">“Kısa yazmanın icadı.”</div>
+  <div class="rule"></div>
+  <p class="lead">Bazı sayılar o kadar büyür ki yazmaya kâğıt yetmez. Üs, <b>tekrar tekrar çarpmayı</b> tek bir küçük rakama sığdırmanın yoludur.</p>
+  <h3>Neden var?</h3>
+  <p>2’yi on kez kendisiyle çarpmak yerine 2¹⁰ yazarsın. Üs, “kaç kere” bilgisini sayının omzuna küçük bir not gibi iliştirir; uzun çarpımı bir bakışta okunur hale getirir.</p>
+  <h3>Kim icat etmek zorunda kaldı?</h3>
+  <p>Çok büyük sayılarla boğuşanlar. <b>Arşimet</b>, “Kum Hesabı”nda bütün evreni dolduracak kum tanesini saymaya kalkıp devasa sayıları yazacak bir düzen kurdu. Yüzyıllar sonra <b>Descartes</b>, bugün kullandığımız küçük üst rakamı (a³ gibi) yaygınlaştırdı — <span class="who">tembellik değil, zorunluluktu:</span> başka türlü yazılamıyordu.</p>
+  <h3>Bugün nerede yaşıyor?</h3>
+  <p>Bilgisayarın her yeri 2’nin üsleri (1 KB ≈ 2¹⁰ bayt); ışık yılı, bileşik faiz, deprem ölçeği (her basamak 10 kat şiddet). Hepsi “tekrarlı çarpmayı” kısa yazma ihtiyacından.</p>
+  <h3>Sınav neden soruyor?</h3>
+  <p>TYT, tekrarlı çarpmayı kuralıyla yönetebiliyor musun diye bakar: aynı tabanda çarpımda üsler toplanır, bölümde çıkarılır. Tabanı çarpan yanılır; üssü unutan kaybeder.</p>
+  <div class="kapanis">Üs, korkutmak için değil; uzun işi kısaltmak için var. “Kaç kere kendisiyle çarpıldı” sorusunu bir kez sorduğunda, gerisi sadeleşir.</div>
+  <div class="foot">
+    <span class="tag">İlgili: Üslü Sayılar cep hilesi</span>
+    <a class="back" href="gunes-bakanlik-masa.html">← Masaya dön</a>
+  </div>
+</div>
+</body>
+</html>

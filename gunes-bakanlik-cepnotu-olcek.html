@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cep Hilesi — Ölçek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#efe9dc;--paper-edge:#e3dccb;--graphite:#3b3a37;--graphite-soft:#6f6c66;
+    --pencil-blue:#4e6b82;--green:#5f8a6a;--lamp:#edb961;--stamp:#9a4f43;--cream:#ece5d8;--cream-soft:#a89f8f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--graphite);
+    background:radial-gradient(75% 60% at 50% 14%,#322a22,#241d15 54%,#15110c 92%),#15110c;min-height:100vh;
+    display:flex;justify-content:center;padding:28px 16px 54px}
+  .noise{position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:9;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .card{position:relative;z-index:2;width:100%;max-width:560px;background:linear-gradient(160deg,var(--paper),var(--paper-edge));
+    border-radius:7px;box-shadow:0 30px 74px rgba(0,0,0,.55);padding:26px 24px 30px}
+  .brand{font-size:11px;letter-spacing:.2em;color:var(--stamp);font-weight:800;text-transform:uppercase}
+  h1{font-size:30px;margin:5px 0 2px;color:#2c2a26}
+  .hook{font-size:15px;color:var(--graphite-soft);font-style:italic}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,rgba(60,55,45,.35),transparent);margin:16px 0}
+
+  .key{background:#fff6e4;border:1px solid #e7d4a6;border-radius:10px;padding:13px 15px;font-size:15.5px;line-height:1.5}
+  .key b{color:#8a5a14}
+  .key .big{font-family:"Caveat",cursive;font-size:20px;color:var(--stamp);display:block;margin-top:4px}
+
+  .tool{margin-top:16px;background:#fffdf6;border-radius:12px;padding:15px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+  .lbl{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--graphite-soft);text-transform:uppercase;margin:2px 0 7px}
+  .row{margin-bottom:13px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-family:inherit;font-size:15px;font-weight:700;padding:8px 14px;border-radius:9px;border:1px solid rgba(60,55,45,.25);background:#fff;color:var(--graphite);cursor:pointer;transition:.12s}
+  .chip:hover{transform:translateY(-1px)}
+  .chip.on{background:var(--pencil-blue);color:#fff;border-color:var(--pencil-blue)}
+  .toggle{display:flex;gap:0;border:1px solid rgba(60,55,45,.25);border-radius:9px;overflow:hidden}
+  .toggle button{flex:1;font-family:inherit;font-size:13.5px;font-weight:700;padding:10px 8px;border:0;background:#fff;color:var(--graphite-soft);cursor:pointer}
+  .toggle button.on{background:var(--green);color:#fff}
+  .result{margin-top:4px;background:#f3f7f3;border-radius:10px;padding:14px;text-align:center}
+  .result .calc{font-size:24px;font-weight:800;color:var(--graphite)}
+  .result .calc .res{color:var(--green)}
+  .result .why{font-size:13.5px;color:#5a6a5e;margin-top:5px}
+  .result .eye{font-size:12.5px;color:var(--graphite-soft);margin-top:7px;font-style:italic}
+
+  h3{font-size:13px;letter-spacing:.06em;color:var(--graphite-soft);text-transform:uppercase;margin:22px 0 9px}
+  .q{background:#fffdf6;border-radius:10px;padding:13px 15px;margin-bottom:11px;box-shadow:0 5px 14px rgba(0,0,0,.1)}
+  .q .ask{font-size:15.5px;line-height:1.45;margin-bottom:10px}
+  .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .opt{font-family:inherit;font-size:15px;font-weight:700;padding:8px 14px;border-radius:8px;border:1px solid rgba(60,55,45,.25);background:#fff;color:var(--graphite);cursor:pointer;transition:.12s}
+  .opt:hover{transform:translateY(-1px)}
+  .opt.right{background:var(--green);color:#fff;border-color:var(--green)}
+  .opt.wrong{background:#f0ddd9;border-color:#d6a99f;color:#7a3a2e}
+  .fb{font-size:13.5px;line-height:1.45;margin-top:9px;min-height:1px}
+  .fb.ok{color:var(--green)} .fb.no{color:var(--stamp)}
+
+  .kapanis{margin-top:20px;font-size:15px;line-height:1.55;border-left:3px solid var(--lamp);padding-left:14px;color:#2c2a26}
+  .foot{margin-top:20px;border-top:1px solid rgba(60,55,45,.2);padding-top:13px;text-align:right}
+  .back{font-size:14px;font-weight:700;color:var(--pencil-blue);text-decoration:none;border-bottom:1px dashed rgba(78,107,130,.5)}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="card">
+  <div class="brand">Cep Hilesi · pekiştirme</div>
+  <h1>Ölçek</h1>
+  <div class="hook">“1 cm = 240 km ise, şu ne kadar?”</div>
+  <div class="rule"></div>
+
+  <div class="key">
+    Ölçek hep aynı tek soruyu sorar: <b>büyütüyor muyum, küçültüyor muyum?</b>
+    <span class="big">Haritadan gerçeğe → çarp · Gerçekten haritaya → böl</span>
+  </div>
+
+  <div class="tool">
+    <div class="lbl">Ölçek Makinesi</div>
+    <div class="row">
+      <div style="font-size:13px;color:var(--graphite-soft);margin-bottom:6px">Ölçek: 1 cm = ? km</div>
+      <div class="chips" id="scaleChips"></div>
+    </div>
+    <div class="row">
+      <div class="toggle" id="dirToggle">
+        <button data-dir="up" class="on">Büyüt · harita → gerçek</button>
+        <button data-dir="down">Küçült · gerçek → harita</button>
+      </div>
+    </div>
+    <div class="row">
+      <div style="font-size:13px;color:var(--graphite-soft);margin-bottom:6px" id="valLbl"></div>
+      <div class="chips" id="valChips"></div>
+    </div>
+    <div class="result" id="result"></div>
+  </div>
+
+  <h3>Şimdi sen dene</h3>
+  <div class="q" id="q1">
+    <div class="ask">Harita: <b>1 cm = 240 km</b>. İki şehir haritada <b>3 cm</b> arayla. Gerçekte kaç km?</div>
+    <div class="opts">
+      <button class="opt" data-ok="0">80 km</button>
+      <button class="opt" data-ok="1">720 km</button>
+      <button class="opt" data-ok="0">243 km</button>
+    </div>
+    <div class="fb"></div>
+  </div>
+  <div class="q" id="q2">
+    <div class="ask">Aynı harita. İki şehir gerçekte <b>1.200 km</b> uzakta. Haritada kaç cm çizilir?</div>
+    <div class="opts">
+      <button class="opt" data-ok="0">288.000 cm</button>
+      <button class="opt" data-ok="0">960 cm</button>
+      <button class="opt" data-ok="1">5 cm</button>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="kapanis">Çıkış refleksi: sonuca <b>dünya gözüyle</b> bak. Küçültüyorsan sayı küçülmeli, büyütüyorsan büyümeli. “288.000 cm’lik harita” saçmaysa, yön yanlıştır.</div>
+
+  <div class="foot"><a class="back" href="gunes-bakanlik-masa.html">← Masaya dön</a></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SCALES=[50,100,200,240];
+  var scale=240, dir='up', val=null;
+  function fmt(n){ return n.toLocaleString('tr-TR'); }
+
+  var scaleWrap=document.getElementById('scaleChips');
+  var valWrap=document.getElementById('valChips');
+  var valLbl=document.getElementById('valLbl');
+  var resultEl=document.getElementById('result');
+
+  function valOptions(){ return dir==='up' ? [2,5,10] : [scale*2,scale*5,scale*10]; }
+
+  function renderScales(){
+    scaleWrap.innerHTML='';
+    SCALES.forEach(function(sc){
+      var b=document.createElement('button'); b.className='chip'+(sc===scale?' on':''); b.type='button'; b.textContent='1 cm = '+sc+' km';
+      b.addEventListener('click',function(){ scale=sc; val=valOptions()[0]; renderAll(); });
+      scaleWrap.appendChild(b);
+    });
+  }
+  function renderVals(){
+    valLbl.textContent = dir==='up' ? 'Haritadaki uzunluk (cm):' : 'Gerçek mesafe (km):';
+    valWrap.innerHTML='';
+    valOptions().forEach(function(v){
+      var b=document.createElement('button'); b.className='chip'+(v===val?' on':''); b.type='button';
+      b.textContent = dir==='up' ? v+' cm' : fmt(v)+' km';
+      b.addEventListener('click',function(){ val=v; renderAll(); });
+      valWrap.appendChild(b);
+    });
+  }
+  function renderResult(){
+    var calc, why;
+    if(dir==='up'){
+      var km=val*scale;
+      calc=val+' cm × '+scale+' = <span class="res">'+fmt(km)+' km</span>';
+      why='Haritadan gerçeğe büyütüyorsun → çarp.';
+    } else {
+      var cm=val/scale;
+      calc=fmt(val)+' km ÷ '+scale+' = <span class="res">'+cm+' cm</span>';
+      why='Gerçeği haritaya küçültüyorsun → böl.';
+    }
+    resultEl.innerHTML='<div class="calc">'+calc+'</div><div class="why">'+why+'</div>'
+      +'<div class="eye">Aynı oran; sadece yönü doğru seçtin.</div>';
+  }
+  function renderAll(){ renderScales(); renderVals(); renderResult(); }
+
+  document.getElementById('dirToggle').addEventListener('click',function(e){
+    var btn=e.target.closest('button'); if(!btn) return;
+    dir=btn.getAttribute('dir')||btn.dataset.dir;
+    Array.prototype.forEach.call(this.children,function(c){ c.classList.toggle('on',c.dataset.dir===dir); });
+    val=valOptions()[0]; renderAll();
+  });
+
+  val=valOptions()[0]; renderAll();
+
+  // pratik
+  function wire(id, okMsg, noMsg){
+    var box=document.getElementById(id), fb=box.querySelector('.fb');
+    box.querySelectorAll('.opt').forEach(function(o){
+      o.addEventListener('click',function(){
+        var ok=o.dataset.ok==='1';
+        if(ok){ o.classList.add('right'); fb.className='fb ok'; fb.textContent=okMsg;
+          box.querySelectorAll('.opt').forEach(function(x){x.style.pointerEvents='none';}); }
+        else { o.classList.add('wrong'); fb.className='fb no'; fb.textContent=noMsg; o.style.pointerEvents='none'; }
+      });
+    });
+  }
+  wire('q1','Doğru: haritadan gerçeğe büyütüyorsun → çarp. 3 × 240 = 720 km.',
+       'Yön yanlış. Haritadan gerçeğe BÜYÜTÜYORSUN; bölmek değil, çarpman lazım.');
+  wire('q2','Doğru: gerçeği haritaya küçültüyorsun → böl. 1.200 ÷ 240 = 5 cm.',
+       'Sonuca dünya gözüyle bak: o kadar büyük bir harita olmaz. Küçültürken bölersin.');
+})();
+</script>
+</body>
+</html>

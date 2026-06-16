@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sınav Haritası — TYT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#efe9dc;--paper-edge:#e3dccb;--graphite:#3b3a37;--graphite-soft:#6f6c66;
+    --pencil-blue:#4e6b82;--green:#5f8a6a;--lamp:#edb961;--amber:#c98a2e;--stamp:#9a4f43;--cream:#ece5d8;--cream-soft:#a89f8f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--graphite);
+    background:radial-gradient(78% 55% at 50% 12%,#322a22,#241d15 55%,#15110c 92%),#15110c;min-height:100vh;
+    display:flex;justify-content:center;padding:28px 14px 56px}
+  .noise{position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:9;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  .wrap{position:relative;z-index:2;width:100%;max-width:680px}
+  .top{text-align:center;color:var(--cream);margin-bottom:6px}
+  .brand{font-size:11px;letter-spacing:.2em;color:var(--lamp);font-weight:800;text-transform:uppercase}
+  h1{font-size:clamp(26px,6vw,34px);margin:7px 0 3px}
+  .meta{font-size:14px;color:var(--cream-soft)}
+  .legend{font-size:12px;color:var(--cream-soft);text-align:center;margin:12px 0 18px;opacity:.85}
+  .legend .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 3px -1px 10px}
+
+  .sec{background:linear-gradient(160deg,var(--paper),var(--paper-edge));border-radius:10px;margin-bottom:16px;
+    box-shadow:0 18px 44px rgba(0,0,0,.4);overflow:hidden;border-left:6px solid var(--ac)}
+  .sechead{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;background:rgba(0,0,0,.03)}
+  .secname{font-size:19px;font-weight:800;color:var(--ac)}
+  .seccount{font-size:13px;font-weight:800;color:#fff;background:var(--ac);border-radius:20px;padding:4px 13px}
+  .rows{padding:6px 10px 12px}
+  .trow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:11px 8px;border-bottom:1px solid rgba(60,55,45,.12)}
+  .trow:last-child{border-bottom:0}
+  .tmain{flex:1;min-width:0}
+  .tname{font-size:15.5px;font-weight:700;color:var(--graphite)}
+  .tnote{font-size:11px;font-weight:800;color:var(--ac);letter-spacing:.04em;text-transform:uppercase;margin-left:7px}
+  .bundle{font-size:12.5px;color:var(--graphite-soft);margin-top:3px;line-height:1.4}
+  .bundle .k{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#a99}
+  .tright{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+  .tcount{font-size:15px;font-weight:800;color:var(--ac);white-space:nowrap}
+  .tcount small{font-size:11px;color:var(--graphite-soft);font-weight:600}
+  .tags{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+  .tag{font-size:11px;font-weight:700;color:#fff;background:var(--ac);border-radius:5px;padding:2px 8px;text-decoration:none;white-space:nowrap;opacity:.92}
+  .tag:hover{opacity:1}
+
+  .foot{color:var(--cream-soft);font-size:12.5px;line-height:1.6;text-align:center;margin-top:6px;opacity:.85}
+  .back{display:inline-block;margin-top:14px;font-size:14px;font-weight:700;color:var(--lamp);text-decoration:none;border-bottom:1px dashed rgba(237,185,97,.5)}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">Kararsız İşler Bakanlığı · Sınav Haritası</div>
+    <h1>TYT — Neyden Kaç Soru?</h1>
+    <div class="meta">120 soru · 165 dakika · 9–10. sınıf konuları</div>
+  </div>
+  <div class="legend">
+    Sayı = soru adedi · <b>birlikte gelir</b> = o soruyu çözerken sık devreye giren ön-konular · renkli etiket = Bakanlık'ta dosyası var
+  </div>
+  <div id="map"></div>
+  <div class="foot">
+    Sayılar yaklaşıktır; her yıl ±1–2 değişir. Türkçe ve Matematik en yüksek katsayılı derslerdir — 1 matematik neti, 1 fen netinden değerli.<br>
+    <a class="back" href="gunes-bakanlik-masa.html">← Masaya dön</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var C={turkce:'#9a4f43', mat:'#4e6b82', sos:'#c98a2e', fen:'#5f8a6a'};
+  var SECTIONS=[
+    {name:'Türkçe', total:'40 soru', color:'turkce', topics:[
+      {t:'Paragraf', n:'15–16', note:'en ağırlıklı', bundle:'sözcük anlamı · ana fikri ayıklama · çıkarım',
+        tags:[{l:'dosya 063',f:'gunes-bakanlik-dosya063.html'},{l:'atlas: ana fikir',f:'gunes-bakanlik-atlas-anafikir.html'}]},
+      {t:'Dil bilgisi (sözcük türleri, fiil, ek, cümlenin ögeleri)', n:'10–12', bundle:'sözcük yapısı · cümle çözümleme'},
+      {t:'Sözcükte &amp; cümlede anlam (+ anlatım bozukluğu)', n:'birkaç', bundle:'kelime hazinesi · kesin çıkarım · mantık',
+        tags:[{l:'dosya 091',f:'gunes-bakanlik-dosya091.html'},{l:'dosya 072',f:'gunes-bakanlik-dosya072.html'},{l:'atlas: çıkarım',f:'gunes-bakanlik-atlas-cikarim.html'},{l:'atlas: sözcük',f:'gunes-bakanlik-atlas-sozcuk.html'}]},
+      {t:'Yazım kuralları & noktalama', n:'3–5', note:'garanti', bundle:'ezber + dikkat'}
+    ]},
+    {name:'Temel Matematik', total:'40 soru', color:'mat', topics:[
+      {t:'Problemler (sayı, yaş, hız, işçi, kâr-zarar, karışım)', n:'10–13', note:'en ağırlıklı', bundle:'denklem kurma · dört işlem · yüzde · oran',
+        tags:[{l:'dosya 044',f:'gunes-bakanlik-dosya044.html'},{l:'atlas: bilinmeyen',f:'gunes-bakanlik-atlas-denklem.html'}]},
+      {t:'Geometri / Üçgen (açı, benzerlik, dik üçgen)', n:'8–10', bundle:'oran & benzerlik · denklem · Pisagor',
+        tags:[{l:'dosya 028',f:'gunes-bakanlik-dosya028.html'},{l:'atlas: üçgen',f:'gunes-bakanlik-atlas-ucgen.html'}]},
+      {t:'Sayılar & temel kavramlar (bölünebilme, EBOB-EKOK, basamak)', n:'4–6', bundle:'asal çarpanlar · dört işlem',
+        tags:[{l:'atlas: sayılar',f:'gunes-bakanlik-atlas-sayilar.html'},{l:'cep: EBOB-EKOK',f:'gunes-bakanlik-cepnotu-ebobekok.html'}]},
+      {t:'Oran-orantı & yüzde', n:'2–4', bundle:'kesir · denklem · dört işlem',
+        tags:[{l:'dosya 019',f:'gunes-bakanlik-dosya019.html'},{l:'atlas: ölçek',f:'gunes-bakanlik-atlas-olcek.html'},{l:'cep: ölçek',f:'gunes-bakanlik-cepnotu-olcek.html'},{l:'cep: yüzde',f:'gunes-bakanlik-cepnotu-yuzde.html'}]},
+      {t:'Fonksiyonlar & polinomlar', n:'2–4', bundle:'denklem · işlem önceliği · üslü sayı',
+        tags:[{l:'dosya 062',f:'gunes-bakanlik-dosya062.html'}]},
+      {t:'Olasılık & sayma', n:'1–3', bundle:'sayma (permütasyon-kombinasyon) · kesir · oran',
+        tags:[{l:'dosya 053',f:'gunes-bakanlik-dosya053.html'}]},
+      {t:'Grafik / tablo yorumlama', n:'1–2', bundle:'oran-orantı · yüzde · dikkatli okuma',
+        tags:[{l:'dosya 041',f:'gunes-bakanlik-dosya041.html'}]},
+      {t:'Üslü-köklü sayılar, mutlak değer, kümeler, mantık', n:'birkaç', bundle:'çarpanlara ayırma · üs kuralları · işlem',
+        tags:[{l:'atlas: üslü',f:'gunes-bakanlik-atlas-uslu.html'},{l:'cep: üslü',f:'gunes-bakanlik-cepnotu-uslu.html'}]}
+    ]},
+    {name:'Sosyal Bilimler', total:'20 soru', color:'sos', topics:[
+      {t:'Tarih', n:'5', bundle:'sebep-sonuç · kronoloji · neden böyle oldu',
+        tags:[{l:'dosya 037',f:'gunes-bakanlik-dosya037.html'}]},
+      {t:'Coğrafya', n:'5', bundle:'harita okuma · neden-sonuç'},
+      {t:'Felsefe', n:'5', bundle:'kavram · çıkarım · okuma'},
+      {t:'Din Kültürü ve Ahlak Bilgisi', n:'5', bundle:'kavram · okuma · genel kültür'}
+    ]},
+    {name:'Fen Bilimleri', total:'20 soru', color:'fen', topics:[
+      {t:'Fizik', n:'7', bundle:'oran-orantı · birim çevirme · denklem · grafik'},
+      {t:'Kimya', n:'7', bundle:'oran-orantı (mol) · birim · dört işlem'},
+      {t:'Biyoloji', n:'6', bundle:'okuma · sınıflandırma · çıkarım'}
+    ]}
+  ];
+
+  var map=document.getElementById('map');
+  SECTIONS.forEach(function(sec){
+    var c=C[sec.color];
+    var box=document.createElement('div'); box.className='sec'; box.style.setProperty('--ac',c);
+    var h='<div class="sechead"><span class="secname">'+sec.name+'</span><span class="seccount">'+sec.total+'</span></div><div class="rows">';
+    sec.topics.forEach(function(tp){
+      h+='<div class="trow"><div class="tmain"><div><span class="tname">'+tp.t+'</span>'
+        +(tp.note?'<span class="tnote">'+tp.note+'</span>':'')+'</div>'
+        +(tp.bundle?'<div class="bundle"><span class="k">birlikte gelir:</span> '+tp.bundle+'</div>':'')
+        +'</div><div class="tright"><span class="tcount">'+tp.n+' <small>soru</small></span>';
+      if(tp.tags&&tp.tags.length){ h+='<div class="tags">';
+        tp.tags.forEach(function(tg){ h+='<a class="tag" href="'+tg.f+'">'+tg.l+'</a>'; });
+        h+='</div>'; }
+      h+='</div></div>';
+    });
+    h+='</div>';
+    box.innerHTML=h; map.appendChild(box);
+  });
+})();
+</script>
+</body>
+</html>
